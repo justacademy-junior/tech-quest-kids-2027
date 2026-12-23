@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Quest: Choose Your Child’s Technology Learning Path in 2027</title>
+<meta name="description" content="A playful parent guide to choosing the right technology learning path for your child in 2027, with a mini coding game, interest picker and age by age map.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1f4b;--sky:#c6ebff;--sun:#ffc93c;--red:#ff5a4e;--leaf:#2dbe7e;--grape:#6c4cf1;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,sans-serif;background:var(--sky);color:var(--ink);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:'Baloo 2',cursive;line-height:1.12}
+h2{font-size:clamp(1.9rem,4.5vw,3rem);margin-bottom:12px}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
+.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:var(--white);border-bottom:4px solid var(--ink)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.brand{font-size:1.6rem;text-decoration:none}
+nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-weight:800}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline wavy var(--red)}
+.btn{display:inline-block;font:800 1rem Nunito,sans-serif;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:11px 20px;text-decoration:none;box-shadow:0 5px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.btn:active{transform:translateY(5px);box-shadow:none}
+.red{background:var(--red)}.white{background:var(--white)}.leaf{background:var(--leaf)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 72px}
+.hero h1{font-size:clamp(2.3rem,5.6vw,4rem);margin-bottom:18px}
+.hero p{font-size:1.12rem;max-width:52ch;margin-bottom:26px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.game{background:var(--ink);color:var(--white);border-radius:30px;padding:20px;box-shadow:12px 12px 0 var(--grape)}
+.game h2{font-size:1.45rem}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.cell{aspect-ratio:1;border-radius:12px;background:#323879;display:grid;place-items:center;font-size:clamp(1.4rem,4.5vw,2.2rem)}
+.cell.bot{background:var(--sun);animation:hop .35s}
+@keyframes hop{50%{transform:translateY(-9px)}}
+.game .btn{padding:7px 14px;box-shadow:0 4px 0 #000}
+#code{min-height:34px;font-size:1.4rem;margin:12px 0;word-break:break-all}
+#msg{font-weight:800;color:var(--sun);min-height:3.3em;margin-top:10px}
+section{padding:72px 0}
+.band{background:var(--white);border-block:4px solid var(--ink)}
+.picks{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.picks .btn[aria-pressed=true]{background:var(--grape);color:var(--white)}
+#result{border:4px dashed var(--ink);border-radius:24px;padding:24px;background:#fff6d8}
+#result h3{font-size:1.7rem}
+.map{list-style:none;margin-top:36px;display:grid;gap:26px}
+.map li{width:min(560px,100%);border:4px solid var(--ink);border-radius:999px 40px 40px 999px;background:var(--white);display:flex;gap:18px;align-items:center;padding:14px 24px 14px 14px}
+.map li:nth-child(even){justify-self:end}
+.age{flex:none;width:92px;height:92px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font:800 1.5rem 'Baloo 2';background:var(--c)}
+.tickets{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:30px}
+.ticket{grid-column:span 2;background:var(--c);border:4px solid var(--ink);border-radius:20px;padding:24px;text-decoration:none;transition:transform .2s;display:flex;flex-direction:column;gap:8px}
+.ticket:nth-child(-n+2){grid-column:span 3}
+.ticket:hover,.ticket:focus-visible{transform:rotate(-2deg) scale(1.03)}
+.ticket i{font-style:normal;font-size:3rem;line-height:1}
+.ticket h3{font-size:1.6rem}
+.ticket b{margin-top:auto;border-top:3px dashed var(--ink);padding-top:10px;text-decoration:underline}
+details{background:var(--white);border:3px solid var(--ink);border-radius:16px;padding:14px 20px;margin-top:14px}
+summary{font-weight:800;cursor:pointer}
+footer{background:var(--ink);color:var(--white);padding:56px 0 30px;border-radius:50% 50% 0 0/50px 50px 0 0;text-align:center}
+footer nav{justify-content:center;margin:24px 0}
+.confetti{position:fixed;top:-40px;font-size:1.8rem;pointer-events:none;z-index:9;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(500deg)}}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.ticket,.ticket:nth-child(-n+2){grid-column:1/-1}header{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top">🤖 Tech Quest</a>
+  <nav aria-label="Main">
+    <a href="#spark">Find the spark</a>
+    <a href="#map">Age map</a>
+    <a href="https://justacademyjunior.com/blog/how-to-choose-the-right-technology-learning-path-for-your-child-in-2027">Parent guide</a>
+    <a class="btn red" href="https://justacademyjunior.com/contact">Enroll now</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <h1>How to Choose the Right Technology Learning Path for Your Child in 2027</h1>
+    <p>Start with curiosity, not a course list. Let your child play the robot game, pick what they love and follow the map to a sensible first step.</p>
+    <div class="row">
+      <a class="btn" href="https://justacademyjunior.com/free-demo">Book a free demo</a>
+      <a class="btn white" href="https://justacademyjunior.com/programs">See programs</a>
+    </div>
+  </div>
+  <div class="game">
+    <h2>Help Byte reach the star</h2>
+    <p>Tap arrows to write your code, then press Run. Watch out for rocks!</p>
+    <div id="grid" aria-label="Game board"></div>
+    <div class="row">
+      <button class="btn white" data-d="⬆️" aria-label="Add up">⬆️</button>
+      <button class="btn white" data-d="⬇️" aria-label="Add down">⬇️</button>
+      <button class="btn white" data-d="⬅️" aria-label="Add left">⬅️</button>
+      <button class="btn white" data-d="➡️" aria-label="Add right">➡️</button>
+      <button class="btn leaf" id="run">Run</button>
+      <button class="btn" id="clear">Clear</button>
+    </div>
+    <div id="code" aria-label="Your code"></div>
+    <p id="msg" role="status">Your first program is a list of steps.</p>
+  </div>
+</div>
+
+<section class="band" id="spark"><div class="wrap">
+  <h2>What makes your child say “Wow”?</h2>
+  <p>Pick the one that sounds most like them.</p>
+  <div class="picks">
+    <button class="btn white" data-s="0">📖 Telling stories</button>
+    <button class="btn white" data-s="1">🎮 Playing games</button>
+    <button class="btn white" data-s="2">🔧 Building things</button>
+    <button class="btn white" data-s="3">🎨 Drawing and design</button>
+  </div>
+  <div id="result" aria-live="polite"><h3>Your path will appear here</h3><p>There are no wrong answers, and children can change their minds.</p></div>
+</div></section>
+
+<section id="map"><div class="wrap">
+  <h2>The age by age treasure map</h2>
+  <p>Ages are a guide. Every child moves at their own pace.</p>
+  <ol class="map">
+    <li><span class="age" style="--c:var(--sun)">3–7</span><p><strong>Play first.</strong> Direction games, picture stories and ScratchJr from about 5.</p></li>
+    <li><span class="age" style="--c:var(--leaf)">8–10</span><p><strong>Make things.</strong> Scratch games with scores, loops and timers.</p></li>
+    <li><span class="age" style="--c:var(--red)">11–13</span><p><strong>Cross the bridge.</strong> Move gently into Python, web pages or Roblox Studio.</p></li>
+    <li><span class="age" style="--c:#a996ff">14+</span><p><strong>Build with purpose.</strong> Apps, websites, data or AI projects for a portfolio.</p></li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Choose your next adventure</h2>
+  <div class="tickets">
+    <a class="ticket" style="--c:var(--sun)" href="https://justacademyjunior.com/free-demo"><i>🎟️</i><h3>Free demo</h3><p>Watch how your child responds to a lesson.</p><b>Book a free demo</b></a>
+    <a class="ticket" style="--c:#8fe3bd" href="https://justacademyjunior.com/programs"><i>🚀</i><h3>Junior programs</h3><p>Look at learning options for young minds.</p><b>Explore programs</b></a>
+    <a class="ticket" style="--c:#c9bbff" href="https://www.justacademy.co/all-courses"><i>🗺️</i><h3>All courses</h3><p>See where skills can lead as teens grow.</p><b>Browse all courses</b></a>
+    <a class="ticket" style="--c:#ffb0a9" href="https://justacademyjunior.com/blog/how-to-choose-the-right-technology-learning-path-for-your-child-in-2027"><i>📚</i><h3>Parent guide</h3><p>Read more about choosing a learning path.</p><b>Read the guide</b></a>
+    <a class="ticket" style="--c:var(--sky)" href="https://justacademyjunior.com/contact"><i>👋</i><h3>Talk to the team</h3><p>Share your child’s age and interests.</p><b>Enroll now</b></a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Parents often ask</h2>
+  <details><summary>What age should my child start coding?</summary><p>Many children enjoy picture based coding around 5 and block coding around 7 or 8.</p></details>
+  <details><summary>Scratch or Python first?</summary><p>Scratch is a gentle start for most younger beginners. Older children who type comfortably may begin with Python.</p></details>
+  <details><summary>Does my child need to be great at maths?</summary><p>No. Curiosity and basic counting are enough to begin.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <h2>Every big builder starts with one small block</h2>
+  <nav aria-label="Footer">
+    <a href="https://justacademyjunior.com/free-demo">Free demo</a>
+    <a href="https://justacademyjunior.com/programs">Programs</a>
+    <a href="https://www.justacademy.co/all-courses">All courses</a>
+    <a href="https://justacademyjunior.com/blog/how-to-choose-the-right-technology-learning-path-for-your-child-in-2027">Blog</a>
+    <a href="https://justacademyjunior.com/contact">Contact</a>
+  </nav>
+  <a class="btn" href="#top">Back to the game</a>
+</div></footer>
+
+<script>
+const grid=document.getElementById('grid'),code=document.getElementById('code'),msg=document.getElementById('msg');
+const rocks=['1,2','2,2','3,1'],start=[0,3],star=[4,0];
+const moves={'⬆️':[0,-1],'⬇️':[0,1],'⬅️':[-1,0],'➡️':[1,0]};
+let pos=[...start],steps=[],busy=false;
+function draw(){
+  grid.innerHTML='';
+  for(let y=0;y<4;y++)for(let x=0;x<5;x++){
+    const c=document.createElement('div'),bot=x===pos[0]&&y===pos[1];
+    c.className='cell'+(bot?' bot':'');
+    c.textContent=bot?'🤖':rocks.includes(x+','+y)?'🪨':(x===star[0]&&y===star[1])?'⭐':'';
+    grid.appendChild(c);
+  }
+}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{
+  if(busy||steps.length>=14)return;
+  steps.push(b.dataset.d);code.textContent=steps.join(' ');
+});
+document.getElementById('clear').onclick=()=>{
+  if(busy)return;
+  steps=[];pos=[...start];code.textContent='';msg.textContent='Fresh start. Plan your steps.';draw();
+};
+document.getElementById('run').onclick=async()=>{
+  if(busy)return;
+  if(!steps.length){msg.textContent='Add at least one arrow first.';return}
+  busy=true;pos=[...start];draw();
+  let note='Almost! Change your code and run it again.';
+  for(let i=0;i<steps.length;i++){
+    await new Promise(r=>setTimeout(r,400));
+    const [dx,dy]=moves[steps[i]],x=pos[0]+dx,y=pos[1]+dy;
+    if(x<0||x>4||y<0||y>3||rocks.includes(x+','+y)){note='Bump at step '+(i+1)+'. Finding that bug is real coding!';break}
+    pos=[x,y];draw();
+    if(x===star[0]&&y===star[1]){note='You did it! Byte reached the star. 🎉';party();break}
+  }
+  msg.textContent=note;busy=false;
+};
+function party(){
+  for(let i=0;i<30;i++){
+    const s=document.createElement('span');
+    s.className='confetti';s.textContent=['⭐','🎈','✨','🎉'][i%4];
+    s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),3500);
+  }
+}
+const paths=[
+ ['Story Maker path','Begin with ScratchJr or Scratch animations. Try a short cartoon with two talking characters.'],
+ ['Game Creator path','Begin with a catching game in Scratch. Older children can later explore Roblox Studio.'],
+ ['Inventor path','Try robotics or simple electronics. A blinking light is a lovely first project.'],
+ ['Designer path','Make digital art come alive, then try simple web pages when ready.']
+];
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-s]').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  const [t,d]=paths[b.dataset.s];
+  document.getElementById('result').innerHTML='<h3>'+t+'</h3><p>'+d+'</p><p><a href="https://justacademyjunior.com/free-demo"><strong>Try it in a free demo</strong></a></p>';
+});
+draw();
+</script>
+</body>
+</html>
